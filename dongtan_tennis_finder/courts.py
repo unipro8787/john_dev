@@ -202,7 +202,11 @@ CITIES: list[dict] = [
     {"name": "화성시", "source": "hscity", "facilities": FACILITIES, "regions": REGIONS,
      "booking_url": "https://yeyak.hscity.go.kr", "booking_name": "화성시 통합예약시스템"},
     {"name": "부천시", "source": "bucheon", "facilities": BUCHEON_FACILITIES, "regions": BUCHEON_REGIONS,
-     "booking_url": "https://reserv.bucheon.go.kr", "booking_name": "부천시 공공서비스예약"},
+     "booking_url": "https://reserv.bucheon.go.kr", "booking_name": "부천시 공공서비스예약",
+     # 부천시가 2026-11 국민신문고 답변으로 예약 현황 제공·정보 연계·시설 자료 활용을
+     # 모두 허용하지 않았다. 문의 때 "원하지 않으면 바로 내리겠다"고 했으므로 광고 여부와 상관없이 항상 뺀다.
+     # (예약 현황 조회도 하지 않는다. 다시 넣으려면 부천시의 서면 허락이 먼저다.)
+     "withdrawn": True},
     {"name": "경주시", "source": "gyeongju", "facilities": GYEONGJU_FACILITIES, "regions": GYEONGJU_REGIONS,
      "booking_url": "https://www.gyeongju.go.kr/reserve/sports_facilities/list.jsp", "booking_name": "경주시 통합예약",
      "day_only": True},

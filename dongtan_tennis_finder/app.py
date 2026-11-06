@@ -39,7 +39,7 @@ import weather
 from court_features import FEATURES, feature_tags
 from courts import CITIES, FACILITY_CITY, FACILITY_NOTES
 from facility_details import DETAILS_CHECKED
-from articles import ARTICLES_WRITTEN, articles_for
+from articles import ARTICLES_UPDATED, ARTICLES_WRITTEN, articles_for
 from compare import compare_rows, highlights
 from content import CITY_KEYWORDS, CITY_SLUGS, FACILITY_BY_SLUG, FACILITY_SLUGS, GUIDE_CHECKED, GUIDES, INFO_COLLECTED, facility_entries
 
@@ -110,7 +110,7 @@ def _fetch_range_cached(source: str, court_id: int | str, start: date, end: date
 
 SITE_NAME = "테니스코트 빈자리 찾기"
 POLICY_EFFECTIVE = "2026-10-31"  # 개인정보처리방침 시행일 (방침을 바꾸면 함께 갱신)
-PAGES_UPDATED = "2026-10-30"     # 사이트맵 lastmod (페이지 내용을 바꾸면 함께 갱신)
+PAGES_UPDATED = "2026-11-06"     # 사이트맵 lastmod (페이지 내용을 바꾸면 함께 갱신)
 _ADSENSE_RE = re.compile(r"^ca-pub-\d{10,20}$")
 _GA_RE = re.compile(r"^G-[A-Z0-9]{6,16}$")
 
@@ -144,11 +144,15 @@ SHORT_NAMES = {"화성시": "화성", "부천시": "부천", "경주시": "경�
 
 
 def _active_cities() -> list[dict]:
-    """광고가 켜져 있으면 이용약관상 상업적 이용이 제한된 지역(강남구)을 뺀다. 허락받은 곳은 ALLOW_ADS_WITH로 예외."""
+    """화면에 내보낼 지역.
+    - withdrawn: 기관이 이용을 허용하지 않은 지역(부천시)은 항상 뺀다.
+    - commercial_restricted: 광고가 켜져 있으면 이용약관상 상업적 이용이 제한된 지역(강남구)을 뺀다.
+      허락받은 곳은 ALLOW_ADS_WITH로 예외."""
+    cities = [c for c in CITIES if not c.get("withdrawn")]
     if not _adsense_client():
-        return CITIES
+        return cities
     allowed = {x.strip() for x in (_env("ALLOW_ADS_WITH") or "").split(",") if x.strip()}
-    return [c for c in CITIES if not c.get("commercial_restricted") or c["source"] in allowed]
+    return [c for c in cities if not c.get("commercial_restricted") or c["source"] in allowed]
 
 
 def _active_facility_names() -> set[str]:
@@ -290,7 +294,7 @@ def article_page(slug: str):
         "description": a["summary"],
         "inLanguage": "ko",
         "datePublished": ARTICLES_WRITTEN,
-        "dateModified": ARTICLES_WRITTEN,
+        "dateModified": ARTICLES_UPDATED,
         "mainEntityOfPage": f"{site}{url_for('article_page', slug=slug)}",
         "publisher": {"@type": "Organization", "name": SITE_NAME},
     }

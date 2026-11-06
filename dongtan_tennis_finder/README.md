@@ -17,7 +17,12 @@
 
 전체 목록 재확인: `https://yeyak.hscity.go.kr/1053/3026/stadiumList.do?searchKeyword=테니스&recordCountPerPage=100`
 
-### 부천시 (2026-10-05 추가)
+### 부천시 (2026-10-05 추가, **2026-11-06 내림**)
+
+> 부천시가 국민신문고 답변(2026-11)으로 예약 현황 제공·정보 연계·시설 자료 활용을 모두 허용하지 않았다.
+> `courts.CITIES`의 부천시 항목에 `withdrawn: True`를 두어 **광고 여부와 상관없이** 지역 탭·검색 API·테니스장/가이드 페이지(404)·
+> 사이트맵에서 빠지고, 부천 예약 사이트도 조회하지 않는다. 비교 글(`articles.py`)의 부천 내용은 지웠다.
+> 아래 설명과 `bucheon_client.py`는 기록으로만 남긴다. 다시 넣으려면 부천시의 서면 허락이 먼저다.
 
 **부천시 공공서비스예약 (reserv.bucheon.go.kr)** — 테니스장 10곳 (원미구 7, 소사구 3). `bucheon_client.py`.
 테니스장 상세 페이지(`/site/main/lending/lendingDetail?lending_info_seq=…&sch_year=…&sch_month=…`)의
